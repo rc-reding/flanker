@@ -198,7 +198,8 @@ def flank_positions(data, gene_):
         gene = data[data["GENE"].str.match(gene_)]
 
     else:
-        data["dist"] = [
+        data = data.copy()
+        data[:, "dist"] = [
             distance(
                 gene_, x) for x in data["GENE"]]
         gene = data.sort_values(by="dist", ascending=True)
