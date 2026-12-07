@@ -36,7 +36,7 @@ def build_mash_sketch(assemblies, threads, temp_dir, sketch_size,kmer_length):
                         '-s', str(sketch_size), '-k', str(kmer_length)] + assemblies
 
 
-    subprocess.run(mash_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    subprocess.run(mash_command, check=True)
     return temp_dir + '/mash.msh'
 
 def pairwise_mash_distances(mash_sketch, threads):
@@ -90,6 +90,7 @@ def define_clusters(gene,window,threads,threshold,outfile,kmer_length,sketch_siz
 
 
     with tempfile.TemporaryDirectory() as temp_dir:
+        os.makedirs(temp_dir)
         all_assemblies=find_all_assemblies()
         mash_sketch = build_mash_sketch(all_assemblies, threads, temp_dir, sketch_size,kmer_length)
 
