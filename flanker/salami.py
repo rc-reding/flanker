@@ -1,6 +1,6 @@
 import pandas as pd
 
-from flanker import flanker, cluster
+from flanker import flanker, cluster as flanker_cluster
 from Bio import SeqIO
 
 
@@ -124,6 +124,6 @@ def salami_main(gene_list,fasta,include_gene,wstep,wstop,out,flank,threads,thres
         flank_salami_linear(fasta,include_gene,wstep,wstop,gene.strip(),flank)
 
     if cluster ==True:
-        define_clusters("salami","mode",threads,threshold,out,kmer_length,sketch_size)
+        flanker_cluster.define_clusters("salami","mode",threads,threshold,out,kmer_length,sketch_size)
 
-        flank_scrub()
+        flanker_cluster.flank_scrub()
