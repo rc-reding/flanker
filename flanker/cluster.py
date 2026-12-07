@@ -6,6 +6,7 @@ import collections
 
 import pandas as pd
 import networkx as nx
+from Bio import SeqIO
 
 """
 functions to cluster output sequences from flanker
@@ -84,6 +85,17 @@ def flank_scrub():
     for filename in filelist:
         os.remove(filename)
 
+def has_sequence(fasta_path, kmer_length):
+    """
+        If fasta_path path contains a sequence or
+        is empty.
+    """
+    record = SeqIO.read(fasta_path, 'fasta')
+    if len(record) >= int(kmer_length):
+        return True
+    else:
+        return False
+
 
 #here we build clusters using mash distances
 def define_clusters(gene,window,threads,threshold,outfile,kmer_length,sketch_size):
@@ -92,7 +104,8 @@ def define_clusters(gene,window,threads,threshold,outfile,kmer_length,sketch_siz
     with tempfile.TemporaryDirectory() as temp_dir:
         os.makedirs(temp_dir)
         all_assemblies=find_all_assemblies()
-        mash_sketch = build_mash_sketch(all_assemblies, threads, temp_dir, sketch_size,kmer_length)
+        assemblies = [f for f in all_assemblies if has_sequence(f, kmer_length)]
+        mash_sketch = build_mash_sketch(assemblies, threads, temp_dir, sketch_size,kmer_length)
 
         pairwise_distances= pairwise_mash_distances(mash_sketch,threads)
 
