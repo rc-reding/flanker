@@ -23,7 +23,8 @@ def flank_salami_linear(file, include_gene,step, stop,gene,flank):
              gene_sense=abricate_file.loc[abricate_file['GENE']==gene].filter(items=['STRAND'])
 
 
-
+             if gene_sense.empty:
+                 return
              gene_sense=str(gene_sense['STRAND'].iloc[0])
 
 
